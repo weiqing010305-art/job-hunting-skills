@@ -4,6 +4,8 @@
 
 核心理念：这些工具不是帮你编经历，而是帮你用「系统能懂的语言」把**已经有的东西**讲清楚。真实性是底线——任何改写只允许重组你的真实经历，不得虚构。
 
+> 📄 **附赠**：仓库自带一份开箱即用的 LaTeX 简历模板（`resume-template/`，占位符填写即可编译出成品），并附编译好的 PDF 效果与预览图，见 [简历模板](#简历模板附赠) 章节。
+
 ## 模块清单
 
 | 模块 | 来源 | 作用 |
@@ -68,6 +70,29 @@
 把本仓库的 `SKILL.md` 与 `modules/` 整体复制到上述 `skills/job-hunting/` 目录下（保持 `SKILL.md` 在根、`modules/` 在下）即可。
 
 调用时只需说「模拟面试 / 改简历 / 面经 / 谈薪…」，主编排器 `SKILL.md` 会按意图路由到对应模块。
+
+## 简历模板（附赠）
+
+`resume-template/` 内置一份**去个人化的 LaTeX 简历模板**：所有个人信息已替换为 `【占位符】`，clone 后把占位符换成你的内容即可编译出成品。
+
+![简历模板预览](resume-template/preview/preview.png)
+
+| 文件 | 说明 |
+|---|---|
+| [`简历模板.tex`](resume-template/简历模板.tex) | 模板源文件，结构排版已定，只填占位符（建议配合 `resume-optimization` 的 X-Y-Z 公式量化每条经历） |
+| [`简历模板.pdf`](resume-template/简历模板.pdf) | 编译好的成品效果（2 页），可点开直接查看样式 |
+| `fonts/` | 内置思源宋体 NotoSerifSC（常规 + 粗体），无需额外安装字体 |
+| `images/photo.png` | 证件照占位，用你的照片同名覆盖即可 |
+| `images/head.png` / `logo.png` | 页眉与校徽示例样式，请替换为你自己学校的标识 |
+
+编译方法（需 TeX Live 的 XeLaTeX，在 `resume-template/` 目录下连编两遍）：
+
+```bash
+xelatex 简历模板.tex
+xelatex 简历模板.tex
+```
+
+更多细节见 [`resume-template/README.md`](resume-template/README.md)。
 
 ## 红线
 

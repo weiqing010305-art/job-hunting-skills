@@ -6,6 +6,12 @@
 
 > 📄 **附赠**：仓库自带一份开箱即用的 LaTeX 简历模板（`resume-template/`，占位符填写即可编译出成品），并附编译好的 PDF 效果与预览图，见 [简历模板](#简历模板附赠) 章节。
 
+## 面试官视角：简历优化入口
+
+新增 [简历面试官提示词](prompts/resume-reviewer.md)。先用 ATS、HR 初筛、用人经理与面试追问四个视角审阅，再按实际请求调用对应模块。核心是把「我做了什么 → 用了什么技术 → 解决了什么问题 → 产生了什么可验证结果」写清楚，尤其区分个人贡献和团队整体成果。
+
+流程：**面试官审阅 → 确认贡献归属与证据 → 子 Skill 路由 → 改写 → 面试可解释性复核**。有真实结果数字则优先量化，没有数字则突出具体交付物，不编造数据。岗位评分仅为辅助诊断，不保证通过实际公司的筛选。
+
 ## 模块清单
 
 | 模块 | 来源 | 作用 |
@@ -24,7 +30,7 @@
 每个模块都是一份独立的方法论文档，主编排器按你一句话的意图把它们接进来。下面讲清楚每个模块**实际怎么干活**。
 
 ### resume-optimization — 简历优化的底盘
-你贴简历（可选带 JD），它按七步走：JD 匹配分析 → bullet 量化改写 → ATS 兼容检查 → 按 JD 定制 → 求职信 → LinkedIn → offer 对比。核心是 **X-Y-Z 公式**（做成了什么 X / 用什么数字衡量 Y / 怎么做的 Z），每条 bullet 强制带 ≥1 个量化数字；再用 **Match Score**（命中关键词 ÷ JD 必需关键词）和 ATS 清单（不用表格 / 图片 / 页眉）保证机器筛得过。全套件其他模块的简历需求都先回这里。
+你贴简历（可选带 JD），它按七步走：JD 匹配分析 → bullet 量化改写 → ATS 兼容检查 → 按 JD 定制 → 求职信 → LinkedIn → offer 对比。核心是 **X-Y-Z 公式**（做成了什么 X / 用什么数字衡量 Y / 怎么做的 Z），每条 bullet 优先使用真实量化数字，无数字时明确个人动作、技术与具体交付物；再用 **Match Score**（命中关键词 ÷ JD 必需关键词）和 ATS 清单（不用表格 / 图片 / 页眉）降低文本解析和关键词遗漏风险。全套件其他模块的简历需求都先回这里。
 
 ### ai-job-search — 真出 PDF 的投岗工程
 不是自动点「申请」的机器人。它跑一条本地流水线：`/scrape` 爬职位 → `/rank` 按 5 维 + 地点硬过滤批量打分排序 → `/apply` 对**单个**职位用 **Drafter–Reviewer 双 Agent** 起草 LaTeX CV + 求职信、互相挑刺修订、编译成真实 PDF，再用 `pdftotext` 抽文本层做 ATS 校验，**最后呈现给你由人提交**。偏英文 / 海外岗；爬站有 ToS + 翻墙风险，简历数据会进 git。
@@ -67,9 +73,9 @@
   ```
 
 方式二：手动复制
-把本仓库的 `SKILL.md` 与 `modules/` 整体复制到上述 `skills/job-hunting/` 目录下（保持 `SKILL.md` 在根、`modules/` 在下）即可。
+把本仓库的 `SKILL.md`、`prompts/` 与 `modules/` 整体复制到上述 `skills/job-hunting/` 目录下（保持 `SKILL.md` 在根、`modules/` 在下）即可。
 
-调用时只需说「模拟面试 / 改简历 / 面经 / 谈薪…」，主编排器 `SKILL.md` 会按意图路由到对应模块。
+调用时只需说「模拟面试 / 改简历 / 面经 / 谈薪…」，主编排器 `SKILL.md` 会按意图路由到对应模块；简历类请求先执行面试官审阅。
 
 ## 简历模板（附赠）
 
@@ -124,7 +130,7 @@ Drop the repo into your skills directory:
 - WorkBuddy: `~/.workbuddy/skills/job-hunting`
 - Claude Code: `~/.claude/skills/job-hunting`
 
-The root `SKILL.md` acts as a router and dispatches each request to the right module (see the module table above). Everything is prompt/markdown only — no external network calls, no fabricated experience. The curation in this repo (router `SKILL.md`, `README.md`) is MIT licensed; each bundled module keeps its own license — see [THIRD-PARTY.md](THIRD-PARTY.md).
+The root `SKILL.md` acts as a router and dispatches each request to the right module (see the module table above). Resume-related requests first load [the reviewer prompt](prompts/resume-reviewer.md) to establish individual contributions, evidence, and role relevance. Everything is prompt/markdown only — no external network calls, no fabricated experience. The curation in this repo (router `SKILL.md`, `README.md`) is MIT licensed; each bundled module keeps its own license — see [THIRD-PARTY.md](THIRD-PARTY.md).
 
 ## License
 

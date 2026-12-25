@@ -1,7 +1,8 @@
 ---
 name: resume-optimization
 description: "通用简历优化权威版（来自 ResumeSkills）：ATS 兼容性检查、Match Score 关键词匹配、X-Y-Z / STAR / CAR bullet 量化改写、JD 加权匹配、求职信、LinkedIn 优化、offer 对比。本模块是 job-hunting 套件里简历优化的唯一权威，ats-breaker / llm-intern / ai-job-search 三个场景插件都引用它而非重述。"
-agent_created: true
+metadata:
+  agent_created: "true"
 ---
 
 # 模块一：resume-optimization（通用简历优化权威版）
@@ -10,13 +11,14 @@ agent_created: true
 
 ## 1. 适用场景
 
-用户要改简历、写 bullet、量化经历、做 ATS 检查、按 JD 定制、写求职信、优化 LinkedIn、对比 offer。这是求职链路的**第一站**，其他模块的简历相关需求都先回到这里。
+用户要改简历、写 bullet、量化经历、做 ATS 检查、按 JD 定制、写求职信、优化 LinkedIn、对比 offer。这是通用简历改写的权威方法模块。涉及简历任务时，如果未经过主编排器（例如直接调用本模块），先读取并执行 [简历面试官提示词](../../prompts/resume-reviewer.md)，然后使用下面的改写方法。
 
 ## 2. 核心工作流
 
 ```
 用户贴简历 +（可选）JD
-   → ① JD 匹配分析（job-description-analyzer）
+   → 面试官审阅与个人贡献证据确认（未完成时）
+   → ① JD 匹配分析（job-description-analyzer，可选）
    → ② bullet 改写 / 量化（bullet-writer + quantifier）
    → ③ ATS 兼容性检查（ats-optimizer）
    → ④ 按 JD 定制（tailor）
@@ -32,7 +34,7 @@ agent_created: true
 每一条经历 bullet 用 **「Accomplished [X] as measured by [Y] by doing [Z]」**：
 
 - **X** = 你做成了什么（动作结果）
-- **Y** = 用什么指标衡量（必须≥1 个数字）
+- **Y** = 用什么可核实指标或产出衡量（有真实数字时优先量化）
 - **Z** = 你具体怎么做的（动作/手段）
 
 变体模板：
@@ -45,7 +47,7 @@ agent_created: true
 
 强动词表（替换「负责/参与/帮助」）：Led, Built, Designed, Reduced, Increased, Launched, Automated, Optimized, Drove, Shipped, Negotiated, Scaled。
 
-**硬性规则**：每条 bullet 至少包含 1 个量化数字；杜绝「负责/参与/协助」等弱动词开头。
+**规则**：每条 bullet 尽可能包含至少 1 个有依据的数字；没有可核实数字时，具体描述个人动作、方法和交付物。准确表达责任边界，「负责/参与/协助」仅在实际承担相应角色时使用，并接具体动作；不得凭空改成「主导/独立完成」。
 
 ### 3.2 量化发现（quantifier）
 
@@ -53,7 +55,7 @@ agent_created: true
 - 规模：「这个项目服务多少用户 / 多少数据量 / 多少 QPS？」
 - 影响：「上线后指标变化多少？省了多少钱 / 时间？」
 - 对比：「相比之前提升 / 下降了多少 %？」
-- 保守估算允许用区间或约数：`~40%`、`8-12 人`、`400+`；占比反推（「占团队 1/5」→「约 20%」）；时间反推（「做了 3 个月」→「约 13 周」）。
+- 有事实依据的保守估算可用区间或约数，说明计算口径并经用户确认；不从团队人数、工期等推导未经证实的个人贡献比例或业绩。
 
 ### 3.3 ATS 兼容性 + Match Score
 
@@ -100,4 +102,4 @@ ATS 兼容性清单（违反会丢分甚至被筛掉）：
 
 ## 5. 红线
 
-只重组用户**已有的真实经历**，不虚构项目/指标/职责。数字拿不准用区间或「约」，并标注「需用户确认」。
+只重组用户**已有的真实经历**，不虚构项目/指标/职责。数字拿不准可列为待确认项；未经确认不得写入投递版本。团队结果标明归属。
